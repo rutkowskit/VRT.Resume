@@ -9,7 +9,7 @@ public sealed class ResumeDocumentLinearTests
     public async Task RendersSeededResumeFullVM()
     {
         string markup;
-        await using (var ctx = new PwaTestContext())
+        using (var ctx = new PwaTestContext())
         {
             var cut = ctx.RenderWithMudProviders<ResumeDocumentLinear>(parameters =>
                 parameters.Add(component => component.Model, ResumeTestData.CreateSampleResume()));

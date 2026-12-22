@@ -1,6 +1,6 @@
 # VRT.Resume
 
-Open-source CV generator (.NET 11). Maintain a personal profile (contacts, education, experience, skills, photo) and create multiple tailored resume variants.
+Open-source CV generator (.NET 10). Maintain a personal profile (contacts, education, experience, skills, photo) and create multiple tailored resume variants.
 
 **Repository:** [github.com/rutkowskit/VRT.Resume](https://github.com/rutkowskit/VRT.Resume)  
 **Live (PWA):** [cv.rutus.work](https://cv.rutus.work)

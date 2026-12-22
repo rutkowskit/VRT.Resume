@@ -14,14 +14,7 @@ public sealed class PwaDatabaseBackupService(
         var data = await databaseService.ExportDatabaseAsync(PwaDatabaseNames.FileName, cancellationToken);
         var fileName = $"vrt-resume-{DateTime.UtcNow:yyyy-MM-dd}.db";
         var base64 = Convert.ToBase64String(data);
-        try
-        {
-            await jsRuntime.InvokeVoidAsync("pwaDbBackup.downloadFile", cancellationToken, fileName, base64);
-        }
-        catch (JSException ex)
-        {
-            throw new InvalidOperationException("Database export download failed.", ex);
-        }
+        await jsRuntime.InvokeVoidAsync("pwaDbBackup.downloadFile", cancellationToken, fileName, base64);
     }
 
     public async Task ImportAsync(byte[] data, CancellationToken cancellationToken = default)

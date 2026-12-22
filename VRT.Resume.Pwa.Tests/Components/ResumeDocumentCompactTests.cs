@@ -9,7 +9,7 @@ public sealed class ResumeDocumentCompactTests
     public async Task RendersSeededResumeFullVM()
     {
         string markup;
-        await using (var ctx = new PwaTestContext())
+        using (var ctx = new PwaTestContext())
         {
             var cut = ctx.RenderWithMudProviders<ResumeDocumentCompact>(parameters =>
                 parameters.Add(component => component.Model, ResumeTestData.CreateSampleResume()));

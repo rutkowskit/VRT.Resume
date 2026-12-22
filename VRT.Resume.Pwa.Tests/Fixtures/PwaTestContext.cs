@@ -1,3 +1,4 @@
+using System.Globalization;
 using Bunit;
 using Bunit.TestDoubles;
 using MediatR;
@@ -7,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MudBlazor.Services;
 using SqliteWasmBlazor;
-using System.Globalization;
 using VRT.Resume.Application;
 using VRT.Resume.Application.Common.Abstractions;
 using VRT.Resume.Application.Common.Services;
@@ -21,7 +21,7 @@ using VRT.Resume.Resources;
 
 namespace VRT.Resume.Pwa.Tests.Fixtures;
 
-public class PwaTestContext : BunitContext
+public class PwaTestContext : TestContext
 {
     private readonly SqliteConnection _connection;
 
@@ -34,7 +34,7 @@ public class PwaTestContext : BunitContext
 
         Services.AddLogging();
         Services.AddMudServices();
-        Services.AddSingleton<NavigationManager, BunitNavigationManager>();
+        Services.AddSingleton<NavigationManager, FakeNavigationManager>();
 
         Services.AddSingleton<IDateTimeService, DateTimeService>();
         Services.AddSingleton<IProfileImageService, ProfileImageService>();
@@ -61,16 +61,16 @@ public class PwaTestContext : BunitContext
         ResourceHelper.ResolveCulture = () => CultureInfo.GetCultureInfo("pl");
     }
 
-    public BunitNavigationManager Navigation =>
-        Services.GetRequiredService<NavigationManager>() as BunitNavigationManager
-        ?? throw new InvalidOperationException("BunitNavigationManager was not registered.");
+    public FakeNavigationManager Navigation =>
+        Services.GetRequiredService<NavigationManager>() as FakeNavigationManager
+        ?? throw new InvalidOperationException("FakeNavigationManager was not registered.");
 
     public DummyCurrentUserService ProfileContext => Services.GetRequiredService<DummyCurrentUserService>();
 
     public IRenderedComponent<T> RenderWithMudProviders<T>(Action<ComponentParameterCollectionBuilder<T>>? parameters = null)
         where T : IComponent
     {
-        var host = Render<MudTestShell>(shell => shell.AddChildContent<T>(parameters));
+        var host = RenderComponent<MudTestShell>(shell => shell.AddChildContent<T>(parameters));
         return host.FindComponent<T>();
     }
 
