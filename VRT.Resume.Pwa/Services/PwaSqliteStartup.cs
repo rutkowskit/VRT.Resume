@@ -6,16 +6,16 @@ internal static class PwaSqliteStartup
 {
     public static async Task InitializeAsync(IServiceProvider services, CancellationToken cancellationToken = default)
     {
-        const int maxAttempts = 8;
+        const int MaxAttempts = 8;
 
-        for (var attempt = 1; attempt <= maxAttempts; attempt++)
+        for (var attempt = 1; attempt <= MaxAttempts; attempt++)
         {
             try
             {
-                await services.InitializeSqliteWasmAsync();
+                await services.InitializeSqliteWasmAsync(cancellationToken);
                 return;
             }
-            catch (Exception ex) when (IsOpfsLockError(ex) && attempt < maxAttempts)
+            catch (Exception ex) when (IsOpfsLockError(ex) && attempt < MaxAttempts)
             {
                 await Task.Delay(250 * attempt, cancellationToken);
             }
