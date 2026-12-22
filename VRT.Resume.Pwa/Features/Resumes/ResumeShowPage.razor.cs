@@ -86,7 +86,17 @@ public partial class ResumeShowPage : IDisposable
         await TemplateStorage.SetAsync(ResumeId, _selectedTemplateId);
     }
 
-    private async Task PrintAsync() => await Js.InvokeVoidAsync("print");
+    private async Task PrintAsync()
+    {
+        try
+        {
+            await Js.InvokeVoidAsync("print");
+        }
+        catch (JSException)
+        {
+            // Printing is best-effort; the resume view stays on screen.
+        }
+    }
 
     public void Dispose() => CultureService.CultureChanged -= OnCultureChanged;
 }

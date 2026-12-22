@@ -33,5 +33,15 @@ public partial class StartupErrorView
         _retry = MessageKeys.OpfsRetryButton.GetMessageText();
     }
 
-    private async Task ReloadAsync() => await Js.InvokeVoidAsync("location.reload");
+    private async Task ReloadAsync()
+    {
+        try
+        {
+            await Js.InvokeVoidAsync("location.reload");
+        }
+        catch (JSException)
+        {
+            // The page is already failing; a blocked reload leaves the error view in place.
+        }
+    }
 }

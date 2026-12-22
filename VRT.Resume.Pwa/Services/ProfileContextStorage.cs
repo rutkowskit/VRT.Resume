@@ -20,12 +20,19 @@ public sealed class ProfileContextStorage(IJSRuntime jsRuntime)
 
     public async Task SetActiveUserIdAsync(string? userId, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrEmpty(userId))
+        try
         {
-            await jsRuntime.InvokeVoidAsync("localStorage.removeItem", cancellationToken, StorageKey);
-            return;
-        }
+            if (string.IsNullOrEmpty(userId))
+            {
+                await jsRuntime.InvokeVoidAsync("localStorage.removeItem", cancellationToken, StorageKey);
+                return;
+            }
 
-        await jsRuntime.InvokeVoidAsync("localStorage.setItem", cancellationToken, StorageKey, userId);
+            await jsRuntime.InvokeVoidAsync("localStorage.setItem", cancellationToken, StorageKey, userId);
+        }
+        catch (JSException)
+        {
+            // localStorage can be unavailable; the in-memory profile context still applies for this session.
+        }
     }
 }
