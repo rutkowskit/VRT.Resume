@@ -10,7 +10,7 @@ public sealed class ProfilesPageTests
     [Fact]
     public async Task RendersSeededProfiles()
     {
-        using var ctx = new PwaTestContext();
+        await using var ctx = new PwaTestContext();
         await ctx.InitializeDatabaseAsync();
         await ctx.SeedProfileAsync("Anna", "Alpha");
         await ctx.SeedProfileAsync("Bart", "Beta");
@@ -27,7 +27,7 @@ public sealed class ProfilesPageTests
     [Fact]
     public async Task SelectProfile_NavigatesToHome()
     {
-        using var ctx = new PwaTestContext();
+        await using var ctx = new PwaTestContext();
         await ctx.InitializeDatabaseAsync();
         var userId = await ctx.SeedProfileAsync("Anna", "Alpha");
 
