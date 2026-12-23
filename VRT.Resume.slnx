@@ -21,6 +21,7 @@
   <Folder Name="/Solution Items/">
     <File Path=".config/dotnet-tools.json" />
     <File Path=".editorconfig" />
+    <File Path=".github/workflows/push_to_cloudflare.yml" />
     <File Path=".gitignore" />
     <File Path="build.cake" />
     <File Path="Directory.Build.props" />

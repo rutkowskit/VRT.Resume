@@ -20,6 +20,7 @@ internal static partial class DependencyInjection
             sp.GetRequiredService<IDbContextFactory<AppDbContext>>().CreateDbContext());
 
         services.AddSqliteWasm(o => o.BaseHref = new Uri(baseAddress).AbsolutePath);
+        services.AddSqliteWasmDbContext<AppDbContext>();
 
         return services;
     }

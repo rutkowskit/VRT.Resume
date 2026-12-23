@@ -4,6 +4,8 @@ namespace VRT.Resume.Pwa.Tests.Fixtures;
 
 internal sealed class StubSqliteWasmDatabaseService : ISqliteWasmDatabaseService
 {
+    public bool CanCancelQueries { get; }
+
     public Task<bool> ExistsDatabaseAsync(string databaseName, CancellationToken ct = default)
         => Task.FromResult(true);
 
@@ -16,31 +18,24 @@ internal sealed class StubSqliteWasmDatabaseService : ISqliteWasmDatabaseService
     public Task CloseDatabaseAsync(string databaseName, CancellationToken ct = default)
         => Task.CompletedTask;
 
-    public Task<DiskImportResult> ImportDatabaseAsync(string databaseName, byte[] data, CancellationToken ct = default)
-        => Task.FromResult(new DiskImportResult());
-
-    public Task<byte[]> ExportDatabaseAsync(string databaseName, CancellationToken ct = default)
-        => Task.FromResult(Array.Empty<byte>());
-
     public Task<IReadOnlyList<string>> ListDatabasesAsync(CancellationToken ct = default)
         => Task.FromResult<IReadOnlyList<string>>([]);
 
     public Task<int> ImportRowsAsync(string databaseName, byte[] payload, CancellationToken ct = default)
         => Task.FromResult(0);
 
-    public Task<byte[]> ExportAllDatabasesAsync(CancellationToken ct = default)
-        => Task.FromResult(Array.Empty<byte>());
+    public Task ExportDatabaseToStreamAsync(string databaseName, Stream destination, CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
 
-    public Task<DiskImportResult> ImportAllDatabasesAsync(byte[] data, CancellationToken ct = default)
-        => Task.FromResult(new DiskImportResult());
+    public Task ExportDatabaseToDownloadAsync(string databaseName, string filename, CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
 
-    public Task<int> BulkImportAsync(
-        string databaseName,
-        byte[] payload,
-        ConflictResolutionStrategy conflictStrategy = default,
-        CancellationToken ct = default)
-        => Task.FromResult(0);
+    public Task ExportDatabasesToDownloadAsync(IReadOnlyList<string> databaseNames, string filename, CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
 
-    public Task<byte[]> BulkExportAsync(string databaseName, BulkExportMetadata metadata, CancellationToken ct = default)
-        => Task.FromResult(Array.Empty<byte>());
+    public Task ImportDatabaseFromStreamAsync(string databaseName, Stream stream, long size, Func<string, CancellationToken, ValueTask>? validateImported = null, CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
+
+    public Task ImportDatabasesFromStreamAsync(Stream envelopeStream, long envelopeSize, Func<string, CancellationToken, ValueTask>? validateImported = null, CancellationToken cancellationToken = default)
+         => Task.CompletedTask;
 }

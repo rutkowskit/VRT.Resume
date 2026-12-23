@@ -1,11 +1,9 @@
-@using VRT.Resume.Pwa.Components
-
 @if (Startup.HasError)
 {
     <StartupErrorView />
 }
 else if (Startup.IsReady)
-{
+{    
     <AppThemeProvider />
     <MudPopoverProvider />
     <MudDialogProvider />

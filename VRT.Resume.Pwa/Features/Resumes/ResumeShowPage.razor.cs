@@ -2,12 +2,12 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using VRT.Resume.Application.Persons.Queries.GetProfileImage;
 using VRT.Resume.Application.Resumes.Queries.GetResume;
+using VRT.Resume.Pwa.Extensions;
 using VRT.Resume.Pwa.Features.Mediator;
 using VRT.Resume.Pwa.Features.Person;
 using VRT.Resume.Pwa.Features.Resumes.Templates;
 using VRT.Resume.Pwa.Layout;
 using VRT.Resume.Pwa.Services;
-using VRT.Resume.Resources;
 
 namespace VRT.Resume.Pwa.Features.Resumes;
 
@@ -86,7 +86,7 @@ public partial class ResumeShowPage : IDisposable
         await TemplateStorage.SetAsync(ResumeId, _selectedTemplateId);
     }
 
-    private async Task PrintAsync() => await Js.InvokeVoidAsync("print");
+    private async Task PrintAsync() => await Js.InvokeVoidAsyncSafe("print");
 
     public void Dispose() => CultureService.CultureChanged -= OnCultureChanged;
 }
