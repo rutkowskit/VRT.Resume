@@ -28,7 +28,7 @@ jobs:
             Directory.Packages.props
 
       - name: Install WASM workload
-        run: dotnet workload install wasm-tools-net10
+        run: dotnet workload install wasm-tools
 
       - name: Run PWA tests
         run: dotnet test VRT.Resume.Pwa.Tests/VRT.Resume.Pwa.Tests.csproj -c Release
