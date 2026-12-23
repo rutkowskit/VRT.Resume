@@ -1,5 +1,3 @@
-using SqliteWasmBlazor;
-
 namespace VRT.Resume.Pwa.Services;
 
 internal static class PwaSqliteStartup
@@ -12,7 +10,7 @@ internal static class PwaSqliteStartup
         {
             try
             {
-                await services.InitializeSqliteWasmAsync(cancellationToken);
+                //await services.InitializeSqliteWasmAsync();
                 return;
             }
             catch (Exception ex) when (IsOpfsLockError(ex) && attempt < MaxAttempts)
