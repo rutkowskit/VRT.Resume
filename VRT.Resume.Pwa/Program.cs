@@ -19,6 +19,7 @@ builder.Services.AddPwaDbContext(builder.HostEnvironment.BaseAddress);
 var host = builder.Build();
 var startup = host.Services.GetRequiredService<PwaStartupState>();
 
+
 try
 {
     await PwaSqliteStartup.InitializeAsync(host.Services);

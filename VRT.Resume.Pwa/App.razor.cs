@@ -13,7 +13,6 @@ public partial class App : IDisposable
     [Inject] private IJSRuntime Js { get; set; } = null!;
     [Inject] private ISnackbar Snackbar { get; set; } = null!;
     [Inject] private PwaCultureService CultureService { get; set; } = null!;
-
     private string _cultureKey = string.Empty;
 
     protected override void OnInitialized()

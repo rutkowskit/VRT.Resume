@@ -1,13 +1,9 @@
-@using SqliteWasmBlazor
-@using VRT.Resume.Pwa.Components
-
 @if (Startup.HasError)
 {
     <StartupErrorView />
 }
 else if (Startup.IsReady)
-{
-    <SqliteWasmDatabaseInitializer/>
+{    
     <AppThemeProvider />
     <MudPopoverProvider />
     <MudDialogProvider />

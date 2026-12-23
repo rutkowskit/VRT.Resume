@@ -94,7 +94,7 @@ public partial class ProfilesPage : IProfileExemptPage
     }
 
     private async Task TriggerImportPickerAsync()
-        => await Js.InvokeVoidAsync("pwaDbBackup.openFilePicker", "db-import-input");
+        => await Js.InvokeVoidAsyncSafe("pwaDbBackup.openFilePicker", "db-import-input");
 
     private async Task OnImportFileSelectedAsync(InputFileChangeEventArgs args)
     {

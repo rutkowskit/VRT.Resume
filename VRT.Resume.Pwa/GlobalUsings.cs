@@ -1,0 +1,1 @@
+﻿global using VRT.Resume.Pwa.Extensions;

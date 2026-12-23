@@ -22,10 +22,10 @@ public sealed class ProfileContextStorage(IJSRuntime jsRuntime)
     {
         if (string.IsNullOrEmpty(userId))
         {
-            await jsRuntime.InvokeVoidAsync("localStorage.removeItem", cancellationToken, StorageKey);
+            await jsRuntime.InvokeVoidAsyncSafe("localStorage.removeItem", cancellationToken, StorageKey);
             return;
         }
 
-        await jsRuntime.InvokeVoidAsync("localStorage.setItem", cancellationToken, StorageKey, userId);
+        await jsRuntime.InvokeVoidAsyncSafe("localStorage.setItem", cancellationToken, StorageKey, userId);
     }
 }
